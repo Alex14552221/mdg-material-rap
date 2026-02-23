@@ -1,0 +1,213 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Material',
+    typeNamePlural: 'Materials',
+    title: { type: #STANDARD, value: 'MatNumber' },
+    description: { type: #STANDARD, value: 'Description' }
+  }
+}
+annotate entity ZC_Material with
+{
+
+  @UI.facet: [
+    {
+      id: 'GeneralData',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Data',
+      position: 10
+    },
+    {
+      id: 'OrgData',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Organizational Data',
+      position: 20,
+      targetQualifier: 'OrgData'
+    },
+    {
+      id: 'WeightData',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Weight & Dimensions',
+      position: 30,
+      targetQualifier: 'WeightData'
+    },
+    {
+      id: 'AdminData',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Administrative Data',
+      position: 40,
+      targetQualifier: 'AdminData'
+    }
+  ]
+
+  @UI.hidden: true
+  MatUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH }
+    ],
+    identification: [
+      { position: 10, label: 'Material Number' }
+    ],
+    selectionField: [
+      { position: 10 }
+    ]
+  }
+  MatNumber;
+
+  @UI: {
+    lineItem: [
+      { position: 20, importance: #HIGH }
+    ],
+    identification: [
+      { position: 20, label: 'Description' }
+    ],
+    selectionField: [
+      { position: 20 }
+    ]
+  }
+  Description;
+
+  @UI: {
+    lineItem: [
+      { position: 30, importance: #HIGH }
+    ],
+    identification: [
+      { position: 30, label: 'Material Type' }
+    ],
+    selectionField: [
+      { position: 30 }
+    ]
+  }
+  MatType;
+
+  @UI: {
+    lineItem: [
+      { position: 40, importance: #MEDIUM }
+    ],
+    identification: [
+      { position: 40, label: 'Material Group' }
+    ],
+    selectionField: [
+      { position: 40 }
+    ]
+  }
+  MatGroup;
+
+  @UI: {
+    lineItem: [
+      { position: 50, importance: #MEDIUM }
+    ],
+    identification: [
+      { position: 50, label: 'Base Unit of Measure' }
+    ]
+  }
+  BaseUom;
+
+  @UI: {
+    identification: [
+      { position: 60, label: 'Industry Sector' }
+    ]
+  }
+  IndustrySector;
+
+  @UI: {
+    lineItem: [
+      { position: 60, importance: #MEDIUM }
+    ],
+    fieldGroup: [
+      { qualifier: 'OrgData', position: 10, label: 'Plant' }
+    ],
+    selectionField: [
+      { position: 50 }
+    ]
+  }
+  Plant;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'OrgData', position: 20, label: 'Storage Location' }
+    ]
+  }
+  StorageLoc;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'OrgData', position: 30, label: 'Purchasing Group' }
+    ]
+  }
+  PurchasingGroup;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'WeightData', position: 10, label: 'Gross Weight' }
+    ]
+  }
+  GrossWeight;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'WeightData', position: 20, label: 'Net Weight' }
+    ]
+  }
+  NetWeight;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'WeightData', position: 30, label: 'Weight Unit' }
+    ]
+  }
+  WeightUnit;
+
+  @UI: {
+    lineItem: [
+      { position: 70, importance: #HIGH, criticality: 'ApprovalStatusCriticality' },
+      { type: #FOR_ACTION, dataAction: 'approveMaterial', label: 'Approve', position: 10 },
+      { type: #FOR_ACTION, dataAction: 'rejectMaterial', label: 'Reject', position: 20 }
+    ],
+    identification: [
+      { position: 70, label: 'Approval Status', criticality: 'ApprovalStatusCriticality' },
+      { type: #FOR_ACTION, dataAction: 'approveMaterial', label: 'Approve Material', position: 10 },
+      { type: #FOR_ACTION, dataAction: 'rejectMaterial', label: 'Reject Material', position: 20 }
+    ],
+    selectionField: [
+      { position: 60 }
+    ],
+    textArrangement: #TEXT_ONLY
+  }
+  ApprovalStatus;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'AdminData', position: 10, label: 'Created By' }
+    ]
+  }
+  CreatedBy;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'AdminData', position: 20, label: 'Created At' }
+    ]
+  }
+  CreatedAt;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'AdminData', position: 30, label: 'Last Changed By' }
+    ]
+  }
+  LocalLastChangedBy;
+
+  @UI: {
+    fieldGroup: [
+      { qualifier: 'AdminData', position: 40, label: 'Last Changed At' }
+    ]
+  }
+  LocalLastChangedAt;
+
+}

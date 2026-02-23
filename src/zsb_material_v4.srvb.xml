@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SRVB" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SRVB>
+    <SRVB_NAME>ZSB_MATERIAL_V4</SRVB_NAME>
+    <DDLANGUAGE>E</DDLANGUAGE>
+    <DDTEXT>Material Master - OData V4 Service Binding</DDTEXT>
+    <BINDING_TYPE>ODATA</BINDING_TYPE>
+    <BINDING_VERSION>0004</BINDING_VERSION>
+    <IS_PUBLISHED>false</IS_PUBLISHED>
+    <SRVD_NAME>ZSD_MATERIAL</SRVD_NAME>
+   </SRVB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,11 @@
+# Eclipse
+.project
+.classpath
+.settings/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

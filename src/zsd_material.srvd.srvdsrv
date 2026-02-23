@@ -1,0 +1,4 @@
+@EndUserText.label: 'Material Master - OData Service'
+define service ZSD_Material {
+  expose ZC_Material as Material;
+}

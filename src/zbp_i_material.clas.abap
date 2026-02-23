@@ -1,0 +1,10 @@
+CLASS zbp_i_material DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zi_material.
+
+ENDCLASS.
+
+CLASS zbp_i_material IMPLEMENTATION.
+ENDCLASS.

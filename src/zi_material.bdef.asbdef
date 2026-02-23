@@ -1,0 +1,76 @@
+managed implementation in class ZBP_I_Material unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_Material alias Material
+persistent table zmat_master
+draft table zmat_master_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( readonly )
+    MatUuid,
+    CreatedBy,
+    CreatedAt,
+    LocalLastChangedBy,
+    LocalLastChangedAt,
+    LastChangedAt;
+
+  field ( readonly : update )
+    MatNumber;
+
+  create;
+  update;
+  delete;
+
+  // Draft Actions
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateDescription;
+    validation validateMatType;
+    validation validateWeights;
+  }
+
+  // Determinations
+  determination setMatNumber on save { create; }
+  determination setDefaultStatus on modify { create; }
+
+  // Validations
+  validation validateDescription on save { create; update; field Description; }
+  validation validateMatType on save { create; update; field MatType; }
+  validation validateWeights on save { create; update; field GrossWeight, NetWeight; }
+
+  // Actions — MDG Approval Workflow
+  action ( features : instance ) approveMaterial result [1] $self;
+  action ( features : instance ) rejectMaterial result [1] $self;
+
+  // Instance Feature Control
+  mapping for zmat_master
+  {
+    MatUuid            = mat_uuid;
+    MatNumber          = mat_number;
+    Description        = description;
+    MatType            = mat_type;
+    MatGroup           = mat_group;
+    BaseUom            = base_uom;
+    IndustrySector     = industry_sector;
+    Plant              = plant;
+    StorageLoc         = storage_loc;
+    PurchasingGroup    = purchasing_group;
+    GrossWeight        = gross_weight;
+    NetWeight          = net_weight;
+    WeightUnit         = weight_unit;
+    ApprovalStatus     = approval_status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}
